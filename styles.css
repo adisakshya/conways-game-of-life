@@ -617,6 +617,38 @@ kbd {
   border-top: 1px solid var(--border);
 }
 
+.random-control {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.random-control #random {
+  flex: 1;
+}
+
+.random-density-label {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.random-density {
+  min-height: var(--tap);
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-2);
+  color: var(--fg);
+  font: 500 14px/1 var(--font-sans);
+  cursor: pointer;
+}
+
+.random-density:hover {
+  border-color: var(--border-strong);
+}
+
 /* --- Speed slider -------------------------------------------------------- */
 
 .speed {

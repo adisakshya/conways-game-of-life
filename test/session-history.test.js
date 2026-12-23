@@ -124,11 +124,16 @@ test('Clear and Randomize are undoable and bring back the evolved board', () => 
 
   session.randomize(0.3);
   assert.equal(engine.generation, 0);
-  assert.equal(session.history.undoLabel, 'Randomize');
+  assert.equal(session.history.undoLabel, 'Randomize 30%');
   session.undo();
   assert.deepEqual(snap(engine), evolved);
   session.redo();
   assert.equal(engine.population, engine.cells.reduce((a, v) => a + v, 0));
+
+  session.randomize(0.1);
+  assert.equal(session.history.undoLabel, 'Randomize 10%');
+  session.randomize(0.5);
+  assert.equal(session.history.undoLabel, 'Randomize 50%');
 });
 
 test('a new edit after an undo clears redo', () => {

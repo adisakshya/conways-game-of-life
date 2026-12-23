@@ -83,7 +83,9 @@ const ui = new UI(document, {
   togglePlay: () => session.togglePlay(),
   step: () => session.step(),
   clear: () => session.clear(),
-  randomize: () => session.randomize(0.25),
+  randomize: (density = 0.25) => {
+    if (session.randomize(density)) ui.say(`Randomized at ${Math.round(density * 100)}%`);
+  },
   fit: () => renderer.fit(),
   fitLive: () => {
     const { empty, fitted } = renderer.fitLive();
