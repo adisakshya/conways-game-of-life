@@ -216,7 +216,8 @@ export class Session {
   randomize(density = 0.25) {
     if (this.isStroking()) return false;
     this.pause();
-    this.transact('Randomize', () => this.engine.randomize(density));
+    const pct = Math.round(density * 100);
+    this.transact(`Randomize ${pct}%`, () => this.engine.randomize(density));
     return true;
   }
 }

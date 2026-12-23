@@ -104,6 +104,29 @@ test('Randomize pauses, resets generation to zero and keeps population consisten
   assert.equal(engine.population, engine.cells.reduce((sum, v) => sum + v, 0));
 });
 
+test('Randomize respects chosen 10% and 50% densities with a seeded rng', () => {
+  function seeded(seed) {
+    let s = seed >>> 0;
+    return () => {
+      s = (s + 0x6d2b79f5) | 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const { engine } = setup();
+  const total = engine.width * engine.height;
+
+  engine.randomize(0.1, seeded(1));
+  const frac10 = engine.population / total;
+  assert.ok(Math.abs(frac10 - 0.1) < 0.05, `expected ~0.10 live cells, got ${frac10}`);
+
+  engine.randomize(0.5, seeded(1));
+  const frac50 = engine.population / total;
+  assert.ok(Math.abs(frac50 - 0.5) < 0.05, `expected ~0.50 live cells, got ${frac50}`);
+});
+
 test('Clear pauses and resets, but neither Clear nor Randomize touches the board mid-stroke', () => {
   const { session, engine, state } = setup();
   blinker(engine);

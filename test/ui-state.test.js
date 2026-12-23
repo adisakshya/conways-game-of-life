@@ -122,3 +122,9 @@ test('history shortcuts leave text fields, selects, dialogs, Alt chords and plai
   press(chord('z', { ctrlKey: true }, { tagName: 'INPUT', type: 'radio', closest: () => null }));
   assert.deepEqual(calls, ['undo']);
 });
+
+test('randomDensity reads the selected density and defaults to 0.25', () => {
+  assert.equal(UI.prototype.randomDensity.call({ el: {} }), 0.25);
+  assert.equal(UI.prototype.randomDensity.call({ el: { randomDensity: { value: '0.1' } } }), 0.1);
+  assert.equal(UI.prototype.randomDensity.call({ el: { randomDensity: { value: '0.5' } } }), 0.5);
+});
