@@ -70,6 +70,18 @@ Run the tests (Node 20 or later, no install needed):
 node --test
 ```
 
+Browser smoke tests (dev-only, Playwright and Chromium; the app itself still has no dependencies):
+
+```sh
+cd e2e
+npm ci
+npx playwright install chromium
+npx playwright test
+```
+
+They serve the repo root with `python3 -m http.server` and run on pull requests in the `E2E` workflow. `node --test` does not run them.
+
+
 ## Architecture
 
 ```
