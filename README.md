@@ -70,6 +70,20 @@ Run the tests (Node 20 or later, no install needed):
 node --test
 ```
 
+## Performance
+
+`node bench/engine.js` times `Engine.step()` on seeded 25% random toroidal boards (seed 60, 200 warm-up generations) at three sizes and prints milliseconds per generation, generations per second and millions of cell updates per second, plus the Node version and platform. It needs no install, finishes in a few seconds and is not part of `node --test`. Boards and populations are identical on every run; only the timings vary.
+
+Baseline, measured on 2027-01-01 with Node v22.24.0 on linux x64, Intel Xeon @ 2.10 GHz (4 logical cores, cloud container). Two runs, values rounded:
+
+| Board | ms / generation | generations / s | million cell updates / s |
+| --- | --- | --- | --- |
+| 128 x 80 | 0.067 | about 14,900 | about 152 |
+| 256 x 160 (default) | 0.285 | about 3,500 | about 144 |
+| 512 x 320 | 1.21 | about 825 | about 135 |
+
+These numbers come from one machine and vary with hardware, Node version and system load. Compare runs on the same machine before and after a change; do not compare them across machines.
+
 ## Architecture
 
 ```
