@@ -3,6 +3,7 @@
 
 import { PRESETS, CATEGORIES, previewPath } from './patterns.js';
 import { PREFERENCES } from './theme.js';
+import { formatNumber } from './format.js';
 
 const FORM_TAGS = new Set(['INPUT', 'TEXTAREA', 'SELECT']);
 
@@ -344,11 +345,11 @@ export class UI {
     this.updateView(view);
     if (generation !== shown.generation) {
       shown.generation = generation;
-      el.generation.textContent = generation.toLocaleString();
+      el.generation.textContent = formatNumber(generation);
     }
     if (population !== shown.population) {
       shown.population = population;
-      el.population.textContent = population.toLocaleString();
+      el.population.textContent = formatNumber(population);
     }
     this.announce(running, generation, population);
   }
@@ -422,7 +423,7 @@ export class UI {
     const now = performance.now();
     const wait = running ? ANNOUNCE_RUNNING_MS : ANNOUNCE_PAUSED_MS;
     if (now - this.announced.time < wait) return;
-    const text = `${running ? 'Running' : 'Paused'}. Generation ${generation.toLocaleString()}, population ${population.toLocaleString()}.`;
+    const text = `${running ? 'Running' : 'Paused'}. Generation ${formatNumber(generation)}, population ${formatNumber(population)}.`;
     if (text === this.announced.text) return;
     this.announced = { text, time: now };
     this.el.announcer.textContent = text;

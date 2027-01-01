@@ -2,6 +2,7 @@
 // the user's choices on; every decision about the board is made in transfer.js.
 
 import { previewPath } from './patterns.js';
+import { formatNumber } from './format.js';
 
 // Largest file read for an import; a bigger one is refused before it is read.
 export const MAX_IMPORT_BYTES = 262144;
@@ -72,7 +73,7 @@ export class ShareDialog {
       const result = actions.exportRLE();
       if (!result.ok) return this.report(result);
       this.download(result.text, result.filename);
-      this.report({ ok: true, message: `Downloaded ${result.filename}: ${result.pattern.cells.length.toLocaleString('en-US')} live cells.` });
+      this.report({ ok: true, message: `Downloaded ${result.filename}: ${formatNumber(result.pattern.cells.length)} live cells.` });
     });
     el.link.addEventListener('click', () => this.copyLink());
     el.field.addEventListener('focus', () => el.field.select());
@@ -136,7 +137,7 @@ export class ShareDialog {
     const { saved, loadSaved } = this.el;
     if (info.state === 'ok') {
       const when = info.savedAt ? new Date(info.savedAt).toLocaleString() : 'earlier';
-      saved.textContent = `Saved ${when}: generation ${info.generation.toLocaleString('en-US')}, ${info.population.toLocaleString('en-US')} live cells.`;
+      saved.textContent = `Saved ${when}: generation ${formatNumber(info.generation)}, ${formatNumber(info.population)} live cells.`;
     } else if (info.state === 'error') {
       saved.textContent = info.message;
     } else {
@@ -155,7 +156,7 @@ export class ShareDialog {
     const chosen = file.files?.[0];
     if (chosen) {
       if (chosen.size > MAX_IMPORT_BYTES) {
-        return this.report({ ok: false, message: `That file is ${Math.ceil(chosen.size / 1024).toLocaleString('en-US')} KiB; the limit is ${MAX_IMPORT_BYTES / 1024} KiB. Nothing was imported.` });
+        return this.report({ ok: false, message: `That file is ${formatNumber(Math.ceil(chosen.size / 1024))} KiB; the limit is ${MAX_IMPORT_BYTES / 1024} KiB. Nothing was imported.` });
       }
       try {
         source = await chosen.text();
@@ -180,7 +181,7 @@ export class ShareDialog {
     const path = document.createElementNS(svgNS, 'path');
     path.setAttribute('d', previewPath(pattern));
     reviewPreview.append(path);
-    reviewMeta.textContent = `${pattern.cells.length.toLocaleString('en-US')} live cells, ${pattern.width} × ${pattern.height}.`;
+    reviewMeta.textContent = `${formatNumber(pattern.cells.length)} live cells, ${pattern.width} × ${pattern.height}.`;
     this.showView('review');
   }
 

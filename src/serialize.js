@@ -3,6 +3,7 @@
 // completely before it is returned, so callers never see half a result.
 
 import { parse, ParseError, LIMITS } from './patterns.js';
+import { formatNumber } from './format.js';
 
 export const SAVE_KEY = 'gol-save';
 export const SAVE_VERSION = 1;
@@ -199,7 +200,7 @@ const fromBase64Url = (payload) => {
 export function encodeLink(pattern, base) {
   const text = `x = ${pattern.width}, y = ${pattern.height}, rule = B3/S23\n${rleBody(pattern)}`;
   const url = `${base}#${LINK_PARAM}=${LINK_PREFIX}${toBase64Url(text)}`;
-  if (url.length > LINK_MAX) return fail('too-large', `The link would be ${url.length.toLocaleString('en-US')} characters; the limit is ${LINK_MAX.toLocaleString('en-US')}.`);
+  if (url.length > LINK_MAX) return fail('too-large', `The link would be ${formatNumber(url.length)} characters; the limit is ${formatNumber(LINK_MAX)}.`);
   return ok({ url });
 }
 
