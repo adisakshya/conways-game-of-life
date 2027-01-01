@@ -1347,3 +1347,126 @@ kbd {
     padding-bottom: calc(108px + env(safe-area-inset-bottom));
   }
 }
+
+/* --- Forced colors (Windows High Contrast and similar) ------------------- */
+
+/* The browser swaps author colours for a small system palette, so state shown
+   only by a background colour or a box-shadow disappears. The tokens below
+   are system colours, which the browser keeps. The canvas palette is read
+   from these same variables, so the board follows them too. */
+@media (forced-colors: active) {
+  :root,
+  :root[data-theme="dark"] {
+    --bg: Canvas;
+    --panel: Canvas;
+    --panel-2: Canvas;
+    --border: CanvasText;
+    --border-strong: Highlight;
+    --fg: CanvasText;
+    --muted: CanvasText;
+    --accent: Highlight;
+    --accent-ink: HighlightText;
+    --focus: Highlight;
+    --danger: CanvasText;
+    --track: GrayText;
+
+    --board-background: Canvas;
+    --board: Canvas;
+    --cell: CanvasText;
+    --grid-minor: color-mix(in srgb, CanvasText 14%, transparent);
+    --grid-major: color-mix(in srgb, CanvasText 35%, transparent);
+    --hover: Highlight;
+    --ghost: Highlight;
+    --cursor: Highlight;
+    --cursor-halo: Canvas;
+  }
+
+  /* Selected tool and theme: a filled Highlight block plus a thick border, so
+     the state survives even if the fill is not painted. */
+  .theme-option input:checked + .theme-face,
+  .tool-option input:checked + .tool-face {
+    border: 2px solid ButtonText;
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .theme-face,
+  .tool-face {
+    border: 2px solid transparent;
+  }
+
+  /* Placing a pattern: the tool is on hold, so outline it instead of filling. */
+  .tool-group[data-placing="true"] .tool-option input:checked + .tool-face {
+    border: 2px dashed ButtonText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  /* box-shadow is removed in forced colours, so use a border for the ring. */
+  .status-dot {
+    border: 2px solid CanvasText;
+    background: Canvas;
+  }
+
+  .status[data-state="running"] .status-dot {
+    background: Highlight;
+    border-color: Highlight;
+    forced-color-adjust: none;
+  }
+
+  .status[data-state="editing"] .status-dot {
+    background: Canvas;
+    border-color: Highlight;
+    box-shadow: none;
+  }
+
+  .btn-primary {
+    border: 2px solid ButtonText;
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .btn[aria-disabled="true"] {
+    opacity: 1;
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .speed input::-webkit-slider-runnable-track {
+    background: linear-gradient(to right, Highlight var(--fill), GrayText var(--fill));
+    forced-color-adjust: none;
+  }
+
+  .speed input::-moz-range-track {
+    background: GrayText;
+    forced-color-adjust: none;
+  }
+
+  .speed input::-moz-range-progress {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+
+  .speed input::-webkit-slider-thumb,
+  .speed input::-moz-range-thumb {
+    border-color: Canvas;
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+
+  .pattern-card[data-active="true"] {
+    border: 3px solid Highlight;
+    box-shadow: none;
+  }
+
+  /* The board needs its own ring: the canvas has no background to change. */
+  #board {
+    outline: 1px solid CanvasText;
+  }
+
+  #board:focus-visible {
+    outline: 3px solid Highlight;
+  }
+}
