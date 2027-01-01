@@ -1,0 +1,14 @@
+{
+  "name": "conways-game-of-life-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dev-only browser smoke tests. Not deployed; the app itself has no dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1"
+  }
+}
