@@ -3,6 +3,8 @@
 // A parsed pattern is { cells: [[x, y], ...], width, height } with every cell
 // inside [0, width) × [0, height) and the bounding box touching the origin.
 
+import { formatNumber } from './format.js';
+
 // Plaintext format: 'O' (or '*') is alive, '.' is dead, one row per line.
 const PRESET_SOURCES = {
   glider: {
@@ -118,7 +120,7 @@ export class ParseError extends SyntaxError {
 
 const dimensionError = (limits) =>
   new ParseError(`The pattern is larger than the ${limits.maxWidth} × ${limits.maxHeight} board.`, 'dimensions');
-const cellError = (limits) => new ParseError(`The pattern has more than ${limits.maxCells.toLocaleString('en-US')} live cells.`, 'cells');
+const cellError = (limits) => new ParseError(`The pattern has more than ${formatNumber(limits.maxCells)} live cells.`, 'cells');
 
 function checkSize(text, limits) {
   if (typeof text !== 'string') throw new ParseError('Expected text.', 'syntax');

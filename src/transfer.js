@@ -4,6 +4,7 @@
 // failure of any kind leaves the current board exactly as it was.
 
 import { parse, ParseError, LIMITS, centerOrigin } from './patterns.js';
+import { formatNumber } from './format.js';
 import {
   SAVE_KEY,
   decodeSave,
@@ -47,7 +48,7 @@ export class Transfer {
         'storage',
       );
     }
-    return ok({ message: `Saved on this device: generation ${this.engine.generation.toLocaleString('en-US')}, ${this.engine.population.toLocaleString('en-US')} live cells.` });
+    return ok({ message: `Saved on this device: generation ${formatNumber(this.engine.generation)}, ${formatNumber(this.engine.population)} live cells.` });
   }
 
   // What is stored: { state: 'none' } | { state: 'ok', savedAt, generation, population } | { state: 'error', message }.
@@ -77,7 +78,7 @@ export class Transfer {
     this.cancelEdit();
     if (!this.session.loadState('Load saved setup', read.state)) return fail('Finish the stroke in progress first. Your board is unchanged.', 'busy');
     this.onReplaced();
-    return ok({ message: `Loaded the saved setup, paused at generation ${read.state.generation.toLocaleString('en-US')}.` });
+    return ok({ message: `Loaded the saved setup, paused at generation ${formatNumber(read.state.generation)}.` });
   }
 
   // --- Export and import ---------------------------------------------------------
